@@ -319,8 +319,8 @@ val mmtcWebAppContainerImageExport = tasks.register<Exec>(name="mmtcWebAppContai
 // When using Gradle Sonar plugin, this block replaces the `sonar-project.properties` file which is normally used
 sonar {
   properties {
-    property "sonar.projectKey", "johnnylu-jpl_MMTC"
-    property "sonar.organization", "johnnylu-jpl-testenv"
-    property "sonar.projectName", "mmtc"
+    property("sonar.projectKey", "johnnylu-jpl_MMTC")
+    property("sonar.organization", "johnnylu-jpl-testenv")
+    property("sonar.projectName", "mmtc")
   }
 }
