@@ -88,7 +88,7 @@ jobs:
       # It may be possible to remove in future iterations
       - name: Post-Process Output
         run: |
-          python3 -m pip install nasa-scrub==3.0
+          python3 -m pip install nasa-scrub
 
           results_dir=`realpath ${{ github.workspace }}/../results`
           sarif_files=`find $results_dir -name '*.sarif'`
@@ -102,11 +102,6 @@ jobs:
 
             python3 -m scrub.tools.parsers.translate_results $sarif_file $output_file ${{ github.workspace }} sarifv2.1.0
           done
-
-          # TEMPORARY WORKAROUND: remove this once nasa-scrub emits valid SARIF 2.1.0.
-          # https://github.com/nasa/scrub/issues/118
-          python3 .github/scripts/repair-scrub-sarif.py "$results_dir"
-          # END TEMPORARY WORKAROUND
 
           echo "RESULTS_DIR=$results_dir" >> $GITHUB_ENV
           echo "Results generated: "
