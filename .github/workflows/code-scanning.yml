@@ -132,9 +132,9 @@ jobs:
           find "${{ github.workspace }}/codeql-results" -type f | sort
 
           echo "java CodeQL artifact files:"
-          find "$JAVA_RESULTS_DIR" -type f | sort
+          find "$RESULTS_DIR" -type f | sort
 
-          sarif_paths="$(find "${{ github.workspace }}/codeql-results" "$JAVA_RESULTS_DIR" -name '*_stripped.sarif' -type f | sort | paste -sd, -)"
+          sarif_paths="$(find "${{ github.workspace }}/codeql-results" "$RESULTS_DIR" -name '*_stripped.sarif' -type f | sort | paste -sd, -)"
           echo "sarif paths: $sarif_paths"
           test -n "$sarif_paths"
           echo "SARIF_REPORT_PATHS=$sarif_paths" >> "$GITHUB_ENV"
