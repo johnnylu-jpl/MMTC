@@ -320,5 +320,6 @@ sonar {
   properties {
     property("sonar.projectKey", "johnnylu-jpl_MMTC")
     property("sonar.organization", "johnnylu-jpl-testenv")
+    property("sonar.name", "mmtc")
   }
 }
