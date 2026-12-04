@@ -95,6 +95,7 @@ jobs:
 
           results_dir=`realpath ${{ github.workspace }}/../results`
           sarif_files=`find $results_dir -name '*.sarif'`
+          echo $sarif_files
 
           for sarif_file in $sarif_files
           do
@@ -112,14 +113,14 @@ jobs:
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4.3.1
         with:
-          name: codeql-artifacts-${{ matrix.language }}
+          name: codeql-artifacts
           path: ${{ env.RESULTS_DIR }}
 
       # Download SARIF files for Sonar scan
       - name: Download SARIF Files
         uses: actions/download-artifact@v5.0.0
         with:
-          name: codeql-artifacts-*
+          name: codeql-artifacts
           path: codeql-results
 
       # Collect all the scrubbed .sarif file outputs from the CodeQL analyses
