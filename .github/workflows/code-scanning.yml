@@ -116,25 +116,15 @@ jobs:
           name: codeql-artifacts
           path: ${{ env.RESULTS_DIR }}
 
-      # Download SARIF files for Sonar scan
-      - name: Download SARIF Files
-        uses: actions/download-artifact@v5.0.0
-        with:
-          name: codeql-artifacts
-          path: codeql-results
-
       # Collect all the scrubbed .sarif file outputs from the CodeQL analyses
       # to be uploaded to SonarCloud in addition to its own sonar scan
       - name: collect stripped .sarif file paths
         shell: bash
         run: |
-          echo "downloaded CodeQL artifact files:"
-          find "${{ github.workspace }}/codeql-results" -type f | sort
-
           echo "java CodeQL artifact files:"
           find "$RESULTS_DIR" -type f | sort
 
-          sarif_paths="$(find "${{ github.workspace }}/codeql-results" "$RESULTS_DIR" -name '*_stripped.sarif' -type f | sort | paste -sd, -)"
+          sarif_paths="$(find "$RESULTS_DIR" -name '*_stripped.sarif' -type f | sort | paste -sd, -)"
           echo "sarif paths: $sarif_paths"
           test -n "$sarif_paths"
           echo "SARIF_REPORT_PATHS=$sarif_paths" >> "$GITHUB_ENV"
